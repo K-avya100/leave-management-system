@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Leave Reports</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Leave Reports</h1>
+
+    <p class="center">
+        View all employee leave requests and their current status.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee Name</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="leave : ${leaves}">
+                <td th:text="${leave.user.name}"></td>
+                <td th:text="${leave.fromDate}"></td>
+                <td th:text="${leave.toDate}"></td>
+                <td>
+                    <span th:text="${leave.status}"
+                          th:classappend="${leave.status == 'APPROVED'} ? 'status-approved' :
+                                          (${leave.status == 'REJECTED'} ? 'status-rejected' : 'status-pending')">
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-20 center">
+        <a href="/" class="btn">Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

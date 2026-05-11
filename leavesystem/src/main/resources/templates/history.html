@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Leave History</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>My Leave History</h1>
+
+    <p class="center">
+        View all your leave applications and their current status.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="l : ${leaves}">
+                <td th:text="${l.fromDate}"></td>
+                <td th:text="${l.toDate}"></td>
+                <td th:text="${l.reason}"></td>
+
+                <!-- Status with color -->
+                <td>
+                    <span th:text="${l.status}"
+                          th:classappend="${l.status == 'APPROVED'} ? 'status-approved' :
+                                          (${l.status == 'REJECTED'} ? 'status-rejected' : 'status-pending')">
+                    </span>
+                </td>
+
+                <!-- Withdraw button only for pending requests -->
+                <td>
+                    <a th:if="${l.status == 'PENDING'}"
+                       th:href="@{'/withdraw/' + ${l.id}}"
+                       class="btn">
+                        Withdraw
+                    </a>
+
+                    <span th:if="${l.status != 'PENDING'}">-</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-20 center">
+        <a href="/" class="btn">Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

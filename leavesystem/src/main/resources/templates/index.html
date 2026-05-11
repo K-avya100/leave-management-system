@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Leave System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Leave Scheduler Working ✅</h1>
+
+    <!-- NOT LOGGED IN -->
+    <div th:if="${session.loggedUser == null}" class="nav-links">
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </div>
+
+    <!-- LOGGED IN -->
+    <div th:if="${session.loggedUser != null}">
+
+        <!-- Welcome Section -->
+        <p>
+            Welcome, <span th:text="${session.loggedUser.name}"></span> 👋 <br>
+            Role: <b th:text="${session.loggedUser.role}"></b><br>
+
+            <!-- Show Leave Balance only for USER/EMPLOYEE -->
+            <span th:if="${session.loggedUser.role == 'USER' or session.loggedUser.role == 'EMPLOYEE'}">
+                Leave Balance:
+                <b th:text="${session.loggedUser.leaveBalance}"></b>
+            </span>
+        </p>
+
+        <hr>
+
+        <!-- USER / EMPLOYEE FEATURES -->
+        <div class="nav-links"
+             th:if="${session.loggedUser.role == 'USER' or session.loggedUser.role == 'EMPLOYEE'}">
+            <a href="/apply">Apply Leave</a>
+            <a href="/history">View Leave History</a>
+            <a href="/calendar">Holiday Calendar</a>
+            <a href="/change-password">Change Password</a>
+        </div>
+
+        <!-- MANAGER ONLY FEATURES -->
+        <div class="nav-links"
+             th:if="${session.loggedUser.role == 'MANAGER'}">
+            <a href="/manager">Manager Dashboard</a>
+            <a href="/reports">Reports</a>
+            <a href="/calendar">Holiday Calendar</a>
+            <a href="/change-password">Change Password</a>
+        </div>
+
+        <!-- ADMIN ONLY FEATURES -->
+        <div class="nav-links"
+             th:if="${session.loggedUser.role == 'ADMIN'}">
+            <a href="/admin">Admin Dashboard</a>
+            <a href="/reports">Reports</a>
+            <a href="/calendar">Holiday Calendar</a>
+            <a href="/change-password">Change Password</a>
+        </div>
+
+        <div class="mt-20 center">
+            <a href="/logout" class="btn">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
